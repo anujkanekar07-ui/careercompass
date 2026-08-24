@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCompass – Personalized Career & Education Advisor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="navigateTo('home')">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">CareerCompass</span>
+                    <span class="brand-subtitle">AI & Rule-Based Advisor</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#recommendations" class="nav-link student-only" onclick="navigateTo('recommendations')"><i class="fa-solid fa-wand-magic-sparkles"></i> Recommendations</a>
+                <a href="#profile" class="nav-link student-only" onclick="navigateTo('profile')"><i class="fa-solid fa-user-graduate"></i> My Profile</a>
+                <a href="#courses" class="nav-link" onclick="navigateTo('courses')"><i class="fa-solid fa-book-open"></i> Courses</a>
+                <a href="#internships" class="nav-link" onclick="navigateTo('internships')"><i class="fa-solid fa-briefcase"></i> Internships</a>
+                <a href="#admin" class="nav-link admin-mentor-only" onclick="navigateTo('admin')"><i class="fa-solid fa-chart-line"></i> Admin Portal</a>
+            </div>
+
+            <!-- User Auth Controls -->
+            <div class="nav-auth" id="navAuth">
+                <!-- Logged Out State -->
+                <div class="logged-out-view" id="loggedOutView">
+                    <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Log In</button>
+                    <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Register</button>
+                </div>
+
+                <!-- Logged In State -->
+                <div class="logged-in-view hidden" id="loggedInView">
+                    <div class="user-pill" onclick="toggleUserDropdown()">
+                        <img src="" id="navUserAvatar" alt="User Avatar" class="user-avatar-sm">
+                        <div class="user-info-text">
+                            <span class="user-name-display" id="navUserName">Alex Chen</span>
+                            <span class="user-role-badge" id="navUserRole">STUDENT</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div class="user-dropdown-menu hidden" id="userDropdownMenu">
+                        <div class="dropdown-header">
+                            <strong id="dropdownFullName">Alex Chen</strong>
+                            <small id="dropdownEmail">alex.chen@university.edu</small>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#profile" onclick="navigateTo('profile'); closeUserDropdown();" class="dropdown-item student-only">
+                            <i class="fa-solid fa-id-card"></i> Manage Profile & Skills
+                        </a>
+                        <a href="#recommendations" onclick="navigateTo('recommendations'); closeUserDropdown();" class="dropdown-item student-only">
+                            <i class="fa-solid fa-route"></i> Career Roadmap
+                        </a>
+                        <a href="#admin" onclick="navigateTo('admin'); closeUserDropdown();" class="dropdown-item admin-mentor-only">
+                            <i class="fa-solid fa-sliders"></i> Management Portal
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button onclick="handleLogout()" class="dropdown-item text-danger">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- ======================================================== -->
+        <!-- VIEW 1: HOME & DASHBOARD -->
+        <!-- ======================================================== -->
+        <section id="view-home" class="view-section active">
+            <!-- Hero Banner -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <i class="fa-solid fa-microchip"></i> Object-Oriented Recommendation Engine
+                    </div>
+                    <h1 class="hero-title">Chart Your Path From <span class="gradient-text">Classroom to Career</span></h1>
+                    <p class="hero-description">
+                        Personalized career evaluation powered by Java OOP architecture. We analyze your academic metrics, existing skills, and industry aspirations to detect prerequisite skill gaps and build custom course & internship roadmaps.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="handleHeroExploreClick()">
+                            <i class="fa-solid fa-compass"></i> Explore My Recommendations
+                        </button>
+                        <button class="btn btn-glass btn-lg" onclick="navigateTo('courses')">
+                            <i class="fa-solid fa-magnifying-glass"></i> Browse Course Catalog
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat-item">
+                            <strong class="stat-number">10+</strong>
+                            <span class="stat-label">Career Tracks</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <strong class="stat-number">20+</strong>
+                            <span class="stat-label">Curated Courses</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <strong class="stat-number">15+</strong>
+                            <span class="stat-label">Top Internships</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <strong class="stat-number">100%</strong>
+                            <span class="stat-label">Deterministic Rules</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-graphic">
+                    <div class="radar-card">
+                        <div class="radar-card-header">
+                            <div class="radar-indicator live"></div>
+                            <span>Active Recommendation Match</span>
+                        </div>
+                        <div class="top-match-badge" id="heroTopMatchBadge">
+                            <div class="match-circle-progress">
+                                <span class="match-pct" id="heroMatchPct">82%</span>
+                                <span class="match-sub">Match</span>
+                            </div>
+                            <div class="top-match-info">
+                                <span class="top-match-label">TOP CAREER TRACK</span>
+                                <h3 class="top-match-title" id="heroTopCareerTitle">Full Stack Java Developer</h3>
+                                <div class="matched-pills" id="heroMatchedPills">
+                                    <span class="pill pill-green"><i class="fa-solid fa-check"></i> Java</span>
+                                    <span class="pill pill-green"><i class="fa-solid fa-check"></i> SQL</span>
+                                    <span class="pill pill-amber"><i class="fa-solid fa-arrow-trend-up"></i> Spring Boot</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="radar-card-footer">
+                            <div class="radar-footer-stat">
+                                <small>Academic CGPA</small>
+                                <strong id="heroCgpaDisplay">8.40 / 10.0</strong>
+                            </div>
+                            <div class="radar-footer-stat">
+                                <small>Skill Gap Score</small>
+                                <strong class="text-success" id="heroGapScoreDisplay">Low (1-2 Skills)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Quick Dashboard (Visible when logged in as Student) -->
+            <div class="student-dashboard-overview student-only" id="studentDashboardOverview">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-gauge-high text-primary"></i> Student Advisory Dashboard</h2>
+                        <p class="section-subtitle">Real-time status of your career readiness and active applications</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="navigateTo('profile')">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit Profile & Skills
+                    </button>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon icon-blue"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="dashCgpa">8.40</span>
+                            <span class="metric-label">Current CGPA</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon icon-purple"><i class="fa-solid fa-code"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="dashSkillsCount">4</span>
+                            <span class="metric-label">Skills Logged</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon icon-green"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="dashProfileScore">85%</span>
+                            <span class="metric-label">Profile Strength</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon icon-amber"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="dashAppsCount">2</span>
+                            <span class="metric-label">Internship Applications</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Enrollments & Applications Split -->
+                <div class="dashboard-split-grid">
+                    <!-- My Course Enrollments -->
+                    <div class="card p-4">
+                        <div class="card-title-row">
+                            <h3><i class="fa-solid fa-laptop-code text-primary"></i> Active Enrolled Courses</h3>
+                            <button class="btn btn-text btn-sm" onclick="navigateTo('courses')">Explore More</button>
+                        </div>
+                        <div class="activity-list" id="dashEnrollmentsList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- My Internship Applications -->
+                    <div class="card p-4">
+                        <div class="card-title-row">
+                            <h3><i class="fa-solid fa-paper-plane text-success"></i> Submitted Applications</h3>
+                            <button class="btn btn-text btn-sm" onclick="navigateTo('internships')">View Openings</button>
+                        </div>
+                        <div class="activity-list" id="dashApplicationsList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Highlights (OOP Pillars Showcase) -->
+            <div class="oop-pillars-section">
+                <div class="section-header text-center">
+                    <span class="badge badge-accent">Core Software Architecture</span>
+                    <h2 class="section-title">Object-Oriented Programming In Action</h2>
+                    <p class="section-subtitle">CareerCompass is engineered strictly adhering to all 4 OOP pillars in pure Java.</p>
+                </div>
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-shapes"></i></div>
+                        <h3>1. Abstraction</h3>
+                        <p>Abstract <code>User</code> class and <code>RecommendationEngine</code> interface define robust contracts without revealing implementation details.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-sitemap"></i></div>
+                        <h3>2. Inheritance</h3>
+                        <p>Subclasses <code>Student</code>, <code>Mentor</code>, and <code>Admin</code> inherit foundational user identities while augmenting domain models.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                        <h3>3. Polymorphism</h3>
+                        <p>Dynamic method dispatch on permissions and dashboard rendering; <code>RuleBasedEngine</code> polymorphically implements recommendation interfaces.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-lock"></i></div>
+                        <h3>4. Encapsulation</h3>
+                        <p>All model attributes are strictly <code>private</code> with validated setters (e.g. CGPA 0-10 bounds) and defensive copying of collections.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: RECOMMENDATIONS & SKILL GAP ANALYSIS -->
+        <!-- ======================================================== -->
+        <section id="view-recommendations" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> Personalized Career Recommendations</h2>
+                    <p class="section-subtitle">Deterministic evaluation mapping your skills, CGPA, and interests to career tracks</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="loadRecommendations()">
+                    <i class="fa-solid fa-rotate"></i> Recalculate Matches
+                </button>
+            </div>
+
+            <!-- Recommendation Results Container -->
+            <div class="recommendations-container" id="recommendationsContainer">
+                <div class="loading-state">
+                    <i class="fa-solid fa-circle-notch fa-spin fa-2x text-primary"></i>
+                    <p>Evaluating your profile against career pathways...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 3: STUDENT PROFILE & SKILL MANAGER -->
+        <!-- ======================================================== -->
+        <section id="view-profile" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i class="fa-solid fa-user-gear text-primary"></i> Student Profile & Skillset Manager</h2>
+                    <p class="section-subtitle">Keep your skills and academic criteria updated to receive accurate recommendations</p>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Academic & Personal Details -->
+                <div class="card p-4">
+                    <h3 class="card-heading"><i class="fa-solid fa-graduation-cap"></i> Academic Information</h3>
+                    <form id="profileForm" onsubmit="handleProfileSubmit(event)">
+                        <div class="form-group">
+                            <label for="profFullName">Full Name</label>
+                            <input type="text" id="profFullName" class="form-control" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="profCgpa">Academic CGPA (0.00 - 10.00)</label>
+                                <input type="number" id="profCgpa" class="form-control" step="0.01" min="0" max="10" required>
+                                <small class="form-help">Used for internship & career eligibility</small>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="profYear">Year of Study</label>
+                                <select id="profYear" class="form-control">
+                                    <option value="1st Year">1st Year (Freshman)</option>
+                                    <option value="2nd Year">2nd Year (Sophomore)</option>
+                                    <option value="3rd Year">3rd Year (Junior)</option>
+                                    <option value="4th Year">4th Year (Senior)</option>
+                                    <option value="Postgraduate">Postgraduate / Masters</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profMajor">Degree & Major / Branch</label>
+                            <input type="text" id="profMajor" class="form-control" placeholder="e.g. Computer Science & Engineering" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profTargetDomain">Target Dream Career Domain</label>
+                            <select id="profTargetDomain" class="form-control">
+                                <option value="Software Engineering">Software Engineering (Full Stack / Backend)</option>
+                                <option value="Data & AI">Data Science, Machine Learning & AI</option>
+                                <option value="Cloud & Infrastructure">Cloud Computing & DevOps</option>
+                                <option value="Security">Cybersecurity & Threat Analysis</option>
+                                <option value="Design & Product">UI/UX & Product Design</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profBio">Professional Bio & Career Objective</label>
+                            <textarea id="profBio" class="form-control" rows="3" placeholder="Tell us about your passions, projects, and goals..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="saveProfileBtn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile & Update Recommendations
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Skill Inventory & Tagging -->
+                <div class="card p-4">
+                    <div class="card-title-row">
+                        <h3 class="card-heading"><i class="fa-solid fa-code"></i> Technical & Core Skills</h3>
+                        <span class="badge badge-primary" id="profileSkillBadgeCount">4 Skills</span>
+                    </div>
+                    <p class="text-muted mb-3">Add skills you know and specify your proficiency level.</p>
+
+                    <!-- Add Skill Form -->
+                    <div class="add-skill-box">
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <select id="availableSkillsDropdown" class="form-control">
+                                    <option value="">-- Select a Skill --</option>
+                                    <!-- Populated from master skills API -->
+                                </select>
+                            </div>
+                            <div class="form-group col-4">
+                                <select id="skillProficiencyDropdown" class="form-control">
+                                    <option value="INTERMEDIATE">Intermediate</option>
+                                    <option value="BEGINNER">Beginner</option>
+                                    <option value="ADVANCED">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-2">
+                                <button class="btn btn-accent w-100" onclick="handleAddSkillClick()">
+                                    <i class="fa-solid fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Skills Chips -->
+                    <div class="current-skills-section mt-4">
+                        <label class="section-subheading">Your Logged Skills:</label>
+                        <div class="skills-chips-wrapper" id="currentSkillsChips">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Domain Interests Checklist -->
+                    <div class="interests-section mt-4">
+                        <label class="section-subheading">Domain Interests (25% Algorithm Weight):</label>
+                        <div class="interests-grid" id="interestsChecklist">
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Software Engineering" class="interest-checkbox"> Software Engineering
+                            </label>
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Data & AI" class="interest-checkbox"> Data & AI
+                            </label>
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Cloud & Infrastructure" class="interest-checkbox"> Cloud & Infrastructure
+                            </label>
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Security" class="interest-checkbox"> Cybersecurity
+                            </label>
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Design & Product" class="interest-checkbox"> UI/UX Design
+                            </label>
+                            <label class="interest-checkbox-label">
+                                <input type="checkbox" value="Web Development" class="interest-checkbox"> Web Development
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: COURSES CATALOG -->
+        <!-- ======================================================== -->
+        <section id="view-courses" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i class="fa-solid fa-book-open text-primary"></i> Recommended Courses & Certifications</h2>
+                    <p class="section-subtitle">Explore courses curated to bridge skill gaps and master in-demand technologies</p>
+                </div>
+                <div class="catalog-filters">
+                    <input type="text" id="courseSearchInput" class="form-control search-input" placeholder="Search courses or skills..." oninput="handleCourseFilter()">
+                    <select id="courseDomainFilter" class="form-control filter-select" onchange="handleCourseFilter()">
+                        <option value="ALL">All Domains</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Data & AI">Data & AI</option>
+                        <option value="Cloud & Infrastructure">Cloud & Infrastructure</option>
+                        <option value="Security">Security</option>
+                        <option value="Design & Product">Design & Product</option>
+                        <option value="Database">Database</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="catalog-grid" id="coursesGrid">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 5: INTERNSHIPS BOARD -->
+        <!-- ======================================================== -->
+        <section id="view-internships" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i class="fa-solid fa-briefcase text-success"></i> Industry Internship Openings</h2>
+                    <p class="section-subtitle">Verified internships matched with your academic CGPA and technical skill profile</p>
+                </div>
+                <div class="catalog-filters">
+                    <input type="text" id="internshipSearchInput" class="form-control search-input" placeholder="Search role, company..." oninput="handleInternshipFilter()">
+                    <select id="internshipDomainFilter" class="form-control filter-select" onchange="handleInternshipFilter()">
+                        <option value="ALL">All Domains</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Data & AI">Data & AI</option>
+                        <option value="Cloud & Infrastructure">Cloud & Infrastructure</option>
+                        <option value="Security">Security</option>
+                        <option value="Design & Product">Design & Product</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Internships Grid -->
+            <div class="catalog-grid" id="internshipsGrid">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 6: ADMIN & MENTOR PORTAL -->
+        <!-- ======================================================== -->
+        <section id="view-admin" class="view-section admin-mentor-only">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i class="fa-solid fa-shield-halved text-purple"></i> Advisory Management & Institutional Analytics</h2>
+                    <p class="section-subtitle">System metrics, student recommendation audit logs, and catalog management</p>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openAddCareerModal()">
+                    <i class="fa-solid fa-plus"></i> Add New Career Track
+                </button>
+            </div>
+
+            <!-- Admin Stats Cards -->
+            <div class="metrics-grid mb-4" id="adminMetricsGrid">
+                <div class="metric-card">
+                    <div class="metric-icon icon-purple"><i class="fa-solid fa-users"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="adminTotalStudents">0</span>
+                        <span class="metric-label">Registered Students</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon icon-blue"><i class="fa-solid fa-compass"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="adminTotalCareers">0</span>
+                        <span class="metric-label">Active Career Paths</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon icon-green"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="adminTotalCourses">0</span>
+                        <span class="metric-label">Curated Courses</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon icon-amber"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="adminTotalInternships">0</span>
+                        <span class="metric-label">Internship Openings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Recommendation Audit Table -->
+            <div class="card p-4 mb-4">
+                <div class="card-title-row">
+                    <h3><i class="fa-solid fa-list-check text-primary"></i> Student Career Readiness Audit</h3>
+                    <button class="btn btn-outline btn-sm" onclick="loadAdminReports()">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                    </button>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Major</th>
+                                <th>CGPA</th>
+                                <th>Target Domain</th>
+                                <th>Top Career Match</th>
+                                <th>Fit Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminStudentReportsTable">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- MODALS -->
+    <!-- ======================================================== -->
+
+    <!-- 1. Authentication Modal (Login & Registration) -->
+    <div class="modal-backdrop hidden" id="authModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="authModalTitle"><i class="fa-solid fa-compass text-primary"></i> Log In to CareerCompass</h3>
+                <button class="btn-close" onclick="closeAuthModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Tab selector -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+                </div>
+
+                <!-- Quick Demo Login Presets -->
+                <div class="demo-accounts-box" id="demoAccountsBox">
+                    <span class="demo-box-label"><i class="fa-solid fa-bolt text-amber"></i> Quick Demo Login:</span>
+                    <div class="demo-btn-group">
+                        <button class="demo-btn" onclick="quickFillLogin('alex.student', 'password123')">
+                            <i class="fa-solid fa-user"></i> Alex (Student)
+                        </button>
+                        <button class="demo-btn" onclick="quickFillLogin('priya.student', 'password123')">
+                            <i class="fa-solid fa-user"></i> Priya (AI Student)
+                        </button>
+                        <button class="demo-btn" onclick="quickFillLogin('dr.sarah', 'password123')">
+                            <i class="fa-solid fa-user-tie"></i> Dr. Sarah (Mentor)
+                        </button>
+                        <button class="demo-btn" onclick="quickFillLogin('admin', 'admin123')">
+                            <i class="fa-solid fa-shield"></i> Admin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auth Form -->
+                <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group" id="fullNameGroup" style="display: none;">
+                        <label for="authFullName">Full Name</label>
+                        <input type="text" id="authFullName" class="form-control" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="authUsername">Username</label>
+                        <input type="text" id="authUsername" class="form-control" required placeholder="e.g. alex.student">
+                    </div>
+                    <div class="form-group" id="emailGroup" style="display: none;">
+                        <label for="authEmail">Email Address</label>
+                        <input type="email" id="authEmail" class="form-control" placeholder="e.g. alex@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="authPassword">Password</label>
+                        <input type="password" id="authPassword" class="form-control" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group" id="roleGroup" style="display: none;">
+                        <label for="authRole">Account Role</label>
+                        <select id="authRole" class="form-control">
+                            <option value="STUDENT">Student (Career & Skill Roadmaps)</option>
+                            <option value="MENTOR">Mentor (Advisor & Reviewer)</option>
+                            <option value="ADMIN">Administrator (Full Control)</option>
+                        </select>
+                    </div>
+                    <div class="form-error-msg hidden" id="authErrorMsg"></div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3" id="authSubmitBtn">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Apply to Internship Modal -->
+    <div class="modal-backdrop hidden" id="applyModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-paper-plane text-success"></i> Apply for Internship</h3>
+                <button class="btn-close" onclick="closeApplyModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="apply-header-info mb-3" id="applyModalHeaderInfo">
+                    <!-- Populated dynamically via JS -->
+                </div>
+                <form id="applyForm" onsubmit="handleApplySubmit(event)">
+                    <input type="hidden" id="applyInternshipId">
+                    <div class="form-group">
+                        <label for="applyNotes">Application Notes / Portfolio Links</label>
+                        <textarea id="applyNotes" class="form-control" rows="4" placeholder="Highlight why you are a great fit, linking your GitHub, LinkedIn, or relevant OOP project experience..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fa-solid fa-check"></i> Submit Internship Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Add Career Path Modal (Admin) -->
+    <div class="modal-backdrop hidden" id="addCareerModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-plus-circle text-primary"></i> Add New Career Track</h3>
+                <button class="btn-close" onclick="closeAddCareerModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCareerForm" onsubmit="handleAddCareerSubmit(event)">
+                    <div class="form-group">
+                        <label for="newCareerTitle">Career Track Title</label>
+                        <input type="text" id="newCareerTitle" class="form-control" required placeholder="e.g. Blockchain Systems Developer">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="newCareerDomain">Domain</label>
+                            <select id="newCareerDomain" class="form-control">
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="Data & AI">Data & AI</option>
+                                <option value="Cloud & Infrastructure">Cloud & Infrastructure</option>
+                                <option value="Security">Security</option>
+                                <option value="Design & Product">Design & Product</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="newCareerMinCgpa">Minimum CGPA</label>
+                            <input type="number" id="newCareerMinCgpa" class="form-control" step="0.1" min="0" max="10" value="6.5" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newCareerDesc">Description</label>
+                        <textarea id="newCareerDesc" class="form-control" rows="3" required placeholder="Detailed role responsibilities and industry overview..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="newCareerSalary">Average Salary</label>
+                            <input type="text" id="newCareerSalary" class="form-control" value="$115,000 / yr">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="newCareerOutlook">Growth Outlook</label>
+                            <input type="text" id="newCareerOutlook" class="form-control" value="+22% (High Growth)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newCareerSkills">Required Skills (Comma separated)</label>
+                        <input type="text" id="newCareerSkills" class="form-control" placeholder="e.g. Java, SQL, Docker, Git">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fa-solid fa-floppy-disk"></i> Create Career Track
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-logo-sm"><i class="fa-solid fa-compass"></i></div>
+                <span><strong>CareerCompass</strong> &copy; 2026. Built with Java OOP Architecture & MySQL.</span>
+            </div>
+            <div class="footer-links">
+                <span>OOP Pillars: Abstraction &bull; Inheritance &bull; Polymorphism &bull; Encapsulation</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
